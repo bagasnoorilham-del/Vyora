@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="vyora_cache" path="." />
+    <files-path name="vyora_files" path="." />
+    <external-files-path name="vyora_exports" path="Movies/VYORA/" />
+</paths>
