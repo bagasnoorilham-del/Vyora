@@ -441,7 +441,7 @@ fun KeyframeStudioPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
                 KeyframeProperty.TEXT_SIZE -> 14f..96f
                 else -> -1f..1f
             }
-            VyoraLabeledSlider("Nilai ${selectedProp.displayName}", valueInput.coerceIn(range.start, range.endInclusive), range, String.format(Locale.US, "%.2f", valueInput.coerceIn(range.start, range.endInclusive)), onValueChange = { valueInput = it }
+            VyoraLabeledSlider("Nilai ${selectedProp.displayName}", valueInput.coerceIn(range.start, range.endInclusive), range, String.format(Locale.US, "%.2f", valueInput.coerceIn(range.start, range.endInclusive)), onValueChange = { valueInput = it })
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = {
                     val kf = Keyframe(property = selectedProp, timeMs = localTimeMs, value = valueInput.coerceIn(range.start, range.endInclusive), interpolation = selectedInterp)
@@ -506,10 +506,10 @@ fun TextDesignStudioPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
             }
         }
         item {
-            VyoraLabeledSlider("Font Size", cfg.fontSizeSp, 16f..72f, "${cfg.fontSizeSp.toInt()}sp", onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(fontSizeSp = it)) }
-            VyoraLabeledSlider("Letter Spacing", cfg.letterSpacing, 0f..0.3f, String.format(Locale.US, "%.2f", cfg.letterSpacing), onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(letterSpacing = it)) }
-            VyoraLabeledSlider("Stroke Width", cfg.strokeWidth, 0f..8f, "${cfg.strokeWidth.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(strokeWidth = it)) }
-            VyoraLabeledSlider("Shadow Radius", cfg.shadowRadius, 0f..16f, "${cfg.shadowRadius.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(shadowRadius = it)) }
+            VyoraLabeledSlider("Font Size", cfg.fontSizeSp, 16f..72f, "${cfg.fontSizeSp.toInt()}sp", onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(fontSizeSp = it)) })
+            VyoraLabeledSlider("Letter Spacing", cfg.letterSpacing, 0f..0.3f, String.format(Locale.US, "%.2f", cfg.letterSpacing), onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(letterSpacing = it)) })
+            VyoraLabeledSlider("Stroke Width", cfg.strokeWidth, 0f..8f, "${cfg.strokeWidth.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(strokeWidth = it)) })
+            VyoraLabeledSlider("Shadow Radius", cfg.shadowRadius, 0f..16f, "${cfg.shadowRadius.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipText(clip.id, cfg.copy(shadowRadius = it)) })
         }
     }
 }
@@ -568,10 +568,10 @@ fun AudioStudioPanel(viewModel: VyoraViewModel, clip: TimelineClip, onImportAudi
             }
         }
         item {
-            VyoraLabeledSlider("Volume", audio.volume, 0f..2f, "${(audio.volume * 100).toInt()}%", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(volume = it)) }
-            VyoraLabeledSlider("Fade In", audio.fadeInMs.toFloat(), 0f..3000f, "${audio.fadeInMs} ms", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(fadeInMs = it.toLong())) }
-            VyoraLabeledSlider("Fade Out", audio.fadeOutMs.toFloat(), 0f..3000f, "${audio.fadeOutMs} ms", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(fadeOutMs = it.toLong())) }
-            VyoraLabeledSlider("Sync Offset", audio.syncOffsetMs.toFloat(), -1000f..1000f, "${audio.syncOffsetMs} ms", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(syncOffsetMs = it.toLong())) }
+            VyoraLabeledSlider("Volume", audio.volume, 0f..2f, "${(audio.volume * 100).toInt()}%", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(volume = it)) })
+            VyoraLabeledSlider("Fade In", audio.fadeInMs.toFloat(), 0f..3000f, "${audio.fadeInMs} ms", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(fadeInMs = it.toLong())) })
+            VyoraLabeledSlider("Fade Out", audio.fadeOutMs.toFloat(), 0f..3000f, "${audio.fadeOutMs} ms", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(fadeOutMs = it.toLong())) })
+            VyoraLabeledSlider("Sync Offset", audio.syncOffsetMs.toFloat(), -1000f..1000f, "${audio.syncOffsetMs} ms", onValueChange = { viewModel.timelineEngine.updateClipAudio(clip.id, audio.copy(syncOffsetMs = it.toLong())) })
         }
     }
 }
@@ -614,8 +614,8 @@ fun TransitionStudioPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
             }
         }
         item {
-            VyoraLabeledSlider("Durasi Transisi", trans.durationMs.toFloat(), 150f..1500f, "${trans.durationMs} ms", onValueChange = { viewModel.timelineEngine.updateClipTransitionIn(clip.id, trans.copy(durationMs = it.toLong())) }
-            VyoraLabeledSlider("Intensity", trans.intensity, 0.1f..1f, "${(trans.intensity * 100).toInt()}%", onValueChange = { viewModel.timelineEngine.updateClipTransitionIn(clip.id, trans.copy(intensity = it)) }
+            VyoraLabeledSlider("Durasi Transisi", trans.durationMs.toFloat(), 150f..1500f, "${trans.durationMs} ms", onValueChange = { viewModel.timelineEngine.updateClipTransitionIn(clip.id, trans.copy(durationMs = it.toLong())) })
+            VyoraLabeledSlider("Intensity", trans.intensity, 0.1f..1f, "${(trans.intensity * 100).toInt()}%", onValueChange = { viewModel.timelineEngine.updateClipTransitionIn(clip.id, trans.copy(intensity = it)) })
         }
     }
 }
@@ -633,8 +633,8 @@ fun ShapeControlPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
             }
         }
         item {
-            VyoraLabeledSlider("Corner Radius", cfg.cornerRadius, 0f..64f, "${cfg.cornerRadius.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipShape(clip.id, cfg.copy(cornerRadius = it)) }
-            VyoraLabeledSlider("Stroke Width", cfg.strokeWidth, 0f..12f, "${cfg.strokeWidth.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipShape(clip.id, cfg.copy(strokeWidth = it)) }
+            VyoraLabeledSlider("Corner Radius", cfg.cornerRadius, 0f..64f, "${cfg.cornerRadius.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipShape(clip.id, cfg.copy(cornerRadius = it)) })
+            VyoraLabeledSlider("Stroke Width", cfg.strokeWidth, 0f..12f, "${cfg.strokeWidth.toInt()}px", onValueChange = { viewModel.timelineEngine.updateClipShape(clip.id, cfg.copy(strokeWidth = it)) })
         }
     }
 }
