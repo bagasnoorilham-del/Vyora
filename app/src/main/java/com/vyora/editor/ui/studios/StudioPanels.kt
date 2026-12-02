@@ -120,28 +120,28 @@ fun TransformAndTrimPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
             val maxSource = clip.sourceDurationMs.coerceAtLeast(1000L).toFloat()
             VyoraLabeledSlider("Trim Start", clip.trimStartMs.toFloat(), 0f..(maxSource - 250f).coerceAtLeast(1f), formatTimeMs(clip.trimStartMs), onValueChange = {
                 viewModel.timelineEngine.trimClip(clip.id, it.toLong(), clip.trimEndMs)
-            }
+            })
             VyoraLabeledSlider("Trim End", clip.trimEndMs.toFloat(), (clip.trimStartMs + 250f).coerceAtMost(maxSource)..maxSource, formatTimeMs(clip.trimEndMs), onValueChange = {
                 viewModel.timelineEngine.trimClip(clip.id, clip.trimStartMs, it.toLong())
-            }
+            })
         }
         item { VyoraDivider() }
         item {
             VyoraLabeledSlider("Scale", t.scaleX, 0.25f..3.0f, "${String.format(Locale.US, "%.2f", t.scaleX)}x", onValueChange = {
                 viewModel.timelineEngine.updateClipTransform(clip.id, t.copy(scaleX = it, scaleY = it))
-            }
+            })
             VyoraLabeledSlider("Rotation", t.rotationDegrees, -180f..180f, "${t.rotationDegrees.toInt()}°", onValueChange = {
                 viewModel.timelineEngine.updateClipTransform(clip.id, t.copy(rotationDegrees = it))
-            }
+            })
             VyoraLabeledSlider("Position X", t.positionX, -1f..1f, String.format(Locale.US, "%.2f", t.positionX), onValueChange = {
                 viewModel.timelineEngine.updateClipTransform(clip.id, t.copy(positionX = it))
-            }
+            })
             VyoraLabeledSlider("Position Y", t.positionY, -1f..1f, String.format(Locale.US, "%.2f", t.positionY), onValueChange = {
                 viewModel.timelineEngine.updateClipTransform(clip.id, t.copy(positionY = it))
-            }
+            })
             VyoraLabeledSlider("Opacity", t.opacity, 0f..1f, "${(t.opacity * 100).toInt()}%", onValueChange = {
                 viewModel.timelineEngine.updateClipTransform(clip.id, t.copy(opacity = it))
-            }
+            })
         }
     }
 }
@@ -245,10 +245,10 @@ fun VelocityCurveStudioPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
             }
             VyoraLabeledSlider("Curve Smoothing", curve.smoothing, 0f..1f, "${(curve.smoothing * 100).toInt()}%", onValueChange = {
                 viewModel.timelineEngine.updateClipVelocityCurve(clip.id, curve.copy(smoothing = it))
-            }
+            })
             VyoraLabeledSlider("Base Clip Speed", clip.speed, 0.25f..4.0f, "${String.format(Locale.US, "%.2f", clip.speed)}x", onValueChange = {
                 viewModel.timelineEngine.updateClipSpeed(clip.id, it)
-            }
+            })
         }
     }
 }
@@ -335,7 +335,7 @@ fun EffectLibraryPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
                         }
                         VyoraLabeledSlider("Intensity", fx.intensity, 0f..1f, "${(fx.intensity * 100).toInt()}%", onValueChange = { newVal ->
                             viewModel.timelineEngine.updateClipEffects(clip.id, clip.effects.map { if (it.id == fx.id) it.copy(intensity = newVal) else it })
-                        }
+                        })
                     }
                 }
             }
@@ -399,7 +399,7 @@ fun FilterStudioPanel(viewModel: VyoraViewModel, clip: TimelineClip) {
             item {
                 VyoraLabeledSlider("Filter Intensity (${applied.name})", applied.intensity, 0f..1f, "${(applied.intensity * 100).toInt()}%", onValueChange = {
                     viewModel.timelineEngine.updateClipFilter(clip.id, applied.copy(intensity = it))
-                }
+                })
             }
         }
         item {
